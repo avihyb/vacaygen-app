@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-textMain antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar for modals */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #374151;
+    border-radius: 20px;
+  }
+
+  /* ── Amplify Authenticator — Full Override ───────────────────────────── */
+
+  /* Force every Amplify container to fit inside our card */
+  .amplify-auth-wrapper,
+  .amplify-auth-wrapper [data-amplify-authenticator],
+  .amplify-auth-wrapper [data-amplify-router],
+  .amplify-auth-wrapper [data-amplify-authenticator-router],
+  .amplify-auth-wrapper .amplify-authenticator,
+  .amplify-auth-wrapper .amplify-authenticator__subtitle,
+  .amplify-auth-wrapper form,
+  .amplify-auth-wrapper fieldset {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Labels */
+  .amplify-auth-wrapper .amplify-label {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #d1d5db;
+  }
+
+  /* Field wrapper */
+  .amplify-auth-wrapper .amplify-field {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+  }
+
+  /* Field group (input + show/hide button) */
+  .amplify-auth-wrapper .amplify-field-group,
+  .amplify-auth-wrapper .amplify-field-group__outer,
+  .amplify-auth-wrapper .amplify-field-group__outer-end {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+  }
+
+  /* Inputs */
+  .amplify-auth-wrapper .amplify-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    background-color: #1f2937 !important;
+    border: 1px solid transparent !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem 1rem !important;
+    color: #fff !important;
+    font-size: 0.9rem !important;
+    outline: none !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .amplify-auth-wrapper .amplify-input:focus {
+    border-color: #14b8a6 !important;
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15) !important;
+    background-color: #1f2937 !important;
+  }
+
+  /* Show/hide password button */
+  /* Ensure field groups and icons fill the width and align */
+  .amplify-auth-wrapper .amplify-field-group {
+    display: flex;
+    align-items: center;
+    width: 100% !important;
+  }
+
+  .amplify-auth-wrapper .amplify-field-group__outer,
+  .amplify-auth-wrapper .amplify-field-group__outer-end {
+    flex: 1;
+    width: 100% !important;
+  }
+
+  .amplify-auth-wrapper .amplify-field-group__control {
+    margin-left: -1px;
+    /* collapse border */
+    height: 100%;
+  }
+
+
+  /* Primary button */
+  .amplify-auth-wrapper .amplify-button--primary {
+    width: 100% !important;
+    background-color: #14b8a6 !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 0.5rem !important;
+    border: none !important;
+    margin-top: 1rem !important;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 4px 14px rgba(20, 184, 166, 0.25) !important;
+  }
+
+  .amplify-auth-wrapper .amplify-button--primary:hover {
+    background-color: #0d9488 !important;
+  }
+
+  /* Link buttons */
+  .amplify-auth-wrapper .amplify-button--link {
+    background: transparent !important;
+    color: #2dd4bf !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    padding: 0 !important;
+    border: none !important;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .amplify-auth-wrapper .amplify-button--link:hover {
+    color: #99f6e4 !important;
+    text-decoration: underline;
+  }
+
+  /* Error messages */
+  .amplify-auth-wrapper .amplify-alert,
+  .amplify-auth-wrapper [data-amplify-sign-in-errors] {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 0.8rem;
+    color: #f87171 !important;
+    background-color: rgba(248, 113, 113, 0.08) !important;
+    border: 1px solid rgba(248, 113, 113, 0.2) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Hide the native Amplify tab bar — we use our own */
+  .amplify-tabs-hidden [role="tablist"] {
+    display: none !important;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #374151;
+    border-radius: 20px;
+  }
+}
+
+/* --- AWS Amplify Mobile Overrides --- */
+[data-amplify-authenticator],
+.amplify-authenticator,
+.amplify-form-section,
+.amplify-field-group,
+.amplify-input,
+.amplify-button,
+.amplify-tabs {
+  min-width: 0 !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ביטול השוליים המיותרים של Amplify במסכים קטנים */
+@media (max-width: 640px) {
+  .amplify-form-section {
+    padding: 0 !important;
+  }
+}
